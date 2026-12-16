@@ -1,0 +1,18 @@
+- Build an ASP.NET Core 10 MVC application in C#.
+- Use Entity Framework Core 10 with SQLite and the database file `moviebox.db`.
+- Follow the standard MVC folder structure and keep the code minimal and beginner-friendly.
+- Use Bootstrap for a modern, responsive design.
+- Use English names for classes, properties and variables.
+- Write all interface text, validation messages and code comments in Albanian.
+- Manage movies with a `Movie` model containing:
+  - `Id`: auto-generated primary key.
+  - `Title`: required, maximum 100 characters.
+  - `Genre`: required, maximum 50 characters.
+  - `Year`: required integer from 1900 through 2026.
+  - `IsWatched`: boolean, default false.
+  - `Notes`: optional, maximum 300 characters.
+- Implement full CRUD with `MoviesController` and Razor views for Index, Create, Edit, Details and Delete.
+- Automatically create the SQLite database on application startup.
+- Enable both client-side and server-side validation with Albanian error messages.
+- Make the movie list the homepage.
+- Do not add authentication, search or filtering.

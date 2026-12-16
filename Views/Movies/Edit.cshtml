@@ -1,0 +1,27 @@
+@model Movie
+@{
+    ViewData["Title"] = "Redakto film";
+}
+
+<section class="container form-page py-5">
+    <a class="back-link" asp-action="Index"><i class="bi bi-arrow-left me-2"></i>Kthehu te filmat</a>
+    <div class="form-heading mt-4 mb-4">
+        <span class="section-kicker">Përditëso koleksionin</span>
+        <h1 class="section-title">Redakto filmin</h1>
+        <p class="text-secondary mb-0">Ndrysho detajet e filmit sipas nevojës.</p>
+    </div>
+    <div class="form-card">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            <input type="hidden" asp-for="Id" />
+            <partial name="_MovieForm" model="Model" />
+            <div class="form-buttons mt-4">
+                <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check2 me-2"></i>Ruaj ndryshimet</button>
+                <a class="btn btn-outline-secondary px-4" asp-action="Index">Anulo</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

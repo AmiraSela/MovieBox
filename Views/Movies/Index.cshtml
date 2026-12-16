@@ -1,0 +1,100 @@
+@model IEnumerable<Movie>
+@{
+    ViewData["Title"] = "Filmat e mi";
+    var movies = Model.ToList();
+    var watchedCount = movies.Count(movie => movie.IsWatched);
+}
+
+<section class="collection-hero">
+    <div class="container py-5 py-lg-6">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="eyebrow"><i class="bi bi-stars me-2"></i>Koleksioni yt personal</span>
+                <h1 class="display-5 fw-bold mt-3 mb-3">Filma për t'u parë.<br /><span class="hero-accent">Kujtime për t'u mbajtur.</span></h1>
+                <p class="hero-copy mb-4">Mbaj të gjithë filmat e tu të preferuar në një vend dhe mos harro asnjë titull për mbrëmjen e radhës.</p>
+                <a class="btn btn-primary btn-lg px-4" asp-action="Create"><i class="bi bi-plus-lg me-2"></i>Shto një film</a>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-art" aria-hidden="true">
+                    <div class="art-orbit orbit-one"></div>
+                    <div class="art-orbit orbit-two"></div>
+                    <div class="art-ticket"><i class="bi bi-camera-reels-fill"></i><span>NETË<br />FILMI</span></div>
+                    <div class="art-star star-one">✦</div>
+                    <div class="art-star star-two">✦</div>
+                    <div class="art-caption">Luaje filmin. Ruaje ndjesinë.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-3 mb-5">
+        <div class="col-6 col-lg-4">
+            <div class="stat-card">
+                <span class="stat-icon"><i class="bi bi-collection-play"></i></span>
+                <div><span class="stat-value">@movies.Count</span><span class="stat-label">Filma gjithsej</span></div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-4">
+            <div class="stat-card">
+                <span class="stat-icon watched-icon"><i class="bi bi-check2-circle"></i></span>
+                <div><span class="stat-value">@watchedCount</span><span class="stat-label">Të parë</span></div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="stat-card">
+                <span class="stat-icon pending-icon"><i class="bi bi-bookmark-star"></i></span>
+                <div><span class="stat-value">@(movies.Count - watchedCount)</span><span class="stat-label">Për t'u parë</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-3 mb-3">
+        <div>
+            <span class="section-kicker">Lista jote</span>
+            <h2 class="section-title mb-0">Filmat e koleksionit</h2>
+        </div>
+        <span class="muted-count">@movies.Count @(movies.Count == 1 ? "film" : "filma")</span>
+    </div>
+
+    @if (movies.Count == 0)
+    {
+        <div class="empty-state text-center">
+            <div class="empty-icon"><i class="bi bi-film"></i></div>
+            <h3>Koleksioni yt është bosh</h3>
+            <p class="text-secondary">Shto filmin e parë dhe fillo listën tënde.</p>
+            <a class="btn btn-primary px-4" asp-action="Create"><i class="bi bi-plus-lg me-2"></i>Shto film</a>
+        </div>
+    }
+    else
+    {
+        <div class="movie-list">
+            @foreach (var movie in movies)
+            {
+                <article class="movie-row">
+                    <div class="movie-poster"><i class="bi bi-film"></i></div>
+                    <div class="movie-main">
+                        <h3 class="movie-title">@movie.Title</h3>
+                        <div class="movie-meta"><span>@movie.Genre</span><span class="meta-separator">·</span><span>@movie.Year</span></div>
+                    </div>
+                    <div class="movie-status">
+                        @if (movie.IsWatched)
+                        {
+                            <span class="badge text-bg-success">Shikuar</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-secondary">Pa shikuar</span>
+                        }
+                    </div>
+                    <div class="movie-actions">
+                        <a class="action-link" asp-action="Details" asp-route-id="@movie.Id" aria-label="Detajet për @movie.Title" title="Detajet"><i class="bi bi-eye"></i></a>
+                        <a class="action-link" asp-action="Edit" asp-route-id="@movie.Id" aria-label="Redakto @movie.Title" title="Redakto"><i class="bi bi-pencil"></i></a>
+                        <a class="action-link action-delete" asp-action="Delete" asp-route-id="@movie.Id" aria-label="Fshi @movie.Title" title="Fshi"><i class="bi bi-trash3"></i></a>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>

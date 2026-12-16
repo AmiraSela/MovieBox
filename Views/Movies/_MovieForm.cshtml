@@ -1,0 +1,32 @@
+@model Movie
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<div class="row g-3">
+    <div class="col-md-8">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" placeholder="p.sh. The Grand Budapest Hotel" />
+        <span asp-validation-for="Title" class="validation-message"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Year" class="form-label"></label>
+        <input asp-for="Year" class="form-control" type="number" min="1900" max="2026" placeholder="2024" />
+        <span asp-validation-for="Year" class="validation-message"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Genre" class="form-label"></label>
+        <input asp-for="Genre" class="form-control" placeholder="p.sh. Dramë" />
+        <span asp-validation-for="Genre" class="validation-message"></span>
+    </div>
+    <div class="col-md-6 d-flex align-items-end pb-2">
+        <div class="form-check form-switch">
+            <input asp-for="IsWatched" class="form-check-input" role="switch" />
+            <label asp-for="IsWatched" class="form-check-label"></label>
+        </div>
+    </div>
+    <div class="col-12">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control" rows="4" placeholder="Shkruaj ndonjë shënim për filmin..."></textarea>
+        <span asp-validation-for="Notes" class="validation-message"></span>
+        <div class="form-hint">Deri në 300 karaktere.</div>
+    </div>
+</div>
