@@ -16,7 +16,7 @@ public class MoviesController : Controller
 
     public async Task<IActionResult> Index()
     {
-        var movies = await _context.Movies.OrderBy(movie => movie.Title).ToListAsync();
+        var movies = await _context.Movies.OrderByDescending(movie => movie.Year).ToListAsync();
         return View(movies);
     }
 
