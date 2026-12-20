@@ -1,0 +1,46 @@
+@model MovieBox.Models.Account.LoginViewModel
+@{
+    ViewData["Title"] = "Identifikohu";
+}
+
+<section class="container form-page py-5">
+    <div class="form-card mx-auto">
+        <span class="section-kicker">MovieBox</span>
+        <h1 class="section-title mt-2">Identifikohu</h1>
+        <p class="text-secondary">Hyr në llogarinë tënde për të vazhduar.</p>
+
+        @if (TempData["StatusMessage"] is string statusMessage)
+        {
+            <div class="alert alert-success" role="status">@statusMessage</div>
+        }
+
+        <form asp-action="Login" method="post">
+            <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="form-check mb-4">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label"></label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Identifikohu</button>
+        </form>
+
+        <p class="mt-4 mb-0 text-center text-secondary">
+            Nuk ke llogari?
+            <a asp-action="Register" class="link-primary fw-semibold">Regjistrohu</a>
+        </p>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

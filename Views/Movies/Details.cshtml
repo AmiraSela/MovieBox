@@ -26,7 +26,10 @@
                 <p class="mb-0">@(string.IsNullOrWhiteSpace(Model.Notes) ? "Nuk ka shënime për këtë film." : Model.Notes)</p>
             </div>
             <div class="form-buttons mt-4">
-                <a class="btn btn-primary px-4" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil me-2"></i>Redakto</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="btn btn-primary px-4" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil me-2"></i>Redakto</a>
+                }
                 <a class="btn btn-outline-secondary px-4" asp-action="Index">Kthehu te lista</a>
             </div>
         </div>
