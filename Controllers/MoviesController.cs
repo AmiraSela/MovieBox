@@ -16,10 +16,43 @@ public class MoviesController : Controller
     }
 
     [AllowAnonymous]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(MovieSearchViewModel search)
     {
         var movies = await _context.Movies.OrderByDescending(movie => movie.Year).ToListAsync();
-        return View(movies);
+        search.Title = string.IsNullOrWhiteSpace(search.Title) ? null : search.Title.Trim();
+        search.Genre = string.IsNullOrWhiteSpace(search.Genre) ? null : search.Genre.Trim();
+        search.WatchedStatus = string.IsNullOrWhiteSpace(search.WatchedStatus)
+            ? "all"
+            : search.WatchedStatus;
+
+        if (ModelState.IsValid)
+        {
+            if (!string.IsNullOrEmpty(search.Title))
+            {
+                movies = movies
+                    .Where(movie => movie.Title.Contains(search.Title, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
+            if (!string.IsNullOrEmpty(search.Genre))
+            {
+                movies = movies
+                    .Where(movie => movie.Genre.Contains(search.Genre, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
+            if (search.WatchedStatus == "watched")
+            {
+                movies = movies.Where(movie => movie.IsWatched).ToList();
+            }
+            else if (search.WatchedStatus == "unwatched")
+            {
+                movies = movies.Where(movie => !movie.IsWatched).ToList();
+            }
+        }
+
+        search.Movies = movies;
+        return View(search);
     }
 
     [Authorize(Roles = "Admin")]

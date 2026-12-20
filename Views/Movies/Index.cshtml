@@ -1,8 +1,11 @@
-@model IEnumerable<Movie>
+@model MovieSearchViewModel
 @{
     ViewData["Title"] = "Filmat e mi";
-    var movies = Model.ToList();
+    var movies = Model.Movies.ToList();
     var watchedCount = movies.Count(movie => movie.IsWatched);
+    var hasActiveFilters = !string.IsNullOrWhiteSpace(Model.Title)
+        || !string.IsNullOrWhiteSpace(Model.Genre)
+        || Model.WatchedStatus is "watched" or "unwatched";
 }
 
 <section class="collection-hero">
@@ -53,6 +56,35 @@
         </div>
     </div>
 
+    <form asp-action="Index" method="get" class="card border-0 shadow-sm p-3 p-md-4 mb-5">
+        <div asp-validation-summary="All" class="text-danger mb-2" role="alert"></div>
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Genre" class="form-label"></label>
+                <input asp-for="Genre" class="form-control" />
+                <span asp-validation-for="Genre" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="WatchedStatus" class="form-label"></label>
+                <select asp-for="WatchedStatus" class="form-select">
+                    <option value="all">Të gjithë filmat</option>
+                    <option value="watched">Të parë</option>
+                    <option value="unwatched">Pa shikuar</option>
+                </select>
+                <span asp-validation-for="WatchedStatus" class="text-danger"></span>
+            </div>
+            <div class="col-12 d-flex flex-column flex-sm-row justify-content-end gap-2">
+                <button type="submit" class="btn btn-primary">Kërko</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Pastro filtrat</a>
+            </div>
+        </div>
+    </form>
+
     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-3 mb-3">
         <div>
             <span class="section-kicker">Lista jote</span>
@@ -63,15 +95,26 @@
 
     @if (movies.Count == 0)
     {
-        <div class="empty-state text-center">
-            <div class="empty-icon"><i class="bi bi-film"></i></div>
-            <h3>Koleksioni yt është bosh</h3>
-            <p class="text-secondary">Shto filmin e parë dhe fillo listën tënde.</p>
-            @if (User.IsInRole("Admin"))
-            {
-                <a class="btn btn-primary px-4" asp-action="Create"><i class="bi bi-plus-lg me-2"></i>Shto film</a>
-            }
-        </div>
+        @if (hasActiveFilters)
+        {
+            <div class="empty-state text-center">
+                <div class="empty-icon"><i class="bi bi-search"></i></div>
+                <h3>Nuk u gjet asnjë film me këto filtra.</h3>
+                <a asp-action="Index" class="btn btn-outline-secondary mt-2">Pastro filtrat</a>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state text-center">
+                <div class="empty-icon"><i class="bi bi-film"></i></div>
+                <h3>Koleksioni yt është bosh</h3>
+                <p class="text-secondary">Shto filmin e parë dhe fillo listën tënde.</p>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="btn btn-primary px-4" asp-action="Create"><i class="bi bi-plus-lg me-2"></i>Shto film</a>
+                }
+            </div>
+        }
     }
     else
     {
@@ -107,3 +150,7 @@
         </div>
     }
 </section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
