@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-20
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Add registration, login, and logout with Admin and User roles; restrict movie changes to Admins; preserve movie viewing, data, and existing functionality; use Albanian error messages."
 

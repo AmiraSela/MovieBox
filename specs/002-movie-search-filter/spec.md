@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-20
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Implement search by title, genre and watched status filters, reset filters and Albanian messages. Preserve authentication and sorting."
 

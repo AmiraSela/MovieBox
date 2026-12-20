@@ -93,6 +93,9 @@ Dokumentet Spec Kit për kërkesat, planifikimin dhe detyrat gjenden te:
 Për secilën veçori, procesi lidh kërkesat dhe kriteret e pranimit me planin teknik,
 detyrat e zbatimit dhe verifikimin.
 
+Konfigurimi i ripërdorshëm i Specify CLI ruhet në `.specify/`, ndërsa aftësitë e
+GitHub Copilot për komandat Spec Kit ruhen në `.github/skills/`.
+
 ## Promptimi i drejtpërdrejtë dhe zhvillimi i drejtuar nga specifikimi
 
 | Qasja | Dëshmi nga MovieBox | Rezultati praktik |
