@@ -12,7 +12,10 @@
                 <span class="eyebrow"><i class="bi bi-stars me-2"></i>Koleksioni yt personal</span>
                 <h1 class="display-5 fw-bold mt-3 mb-3">Filma për t'u parë.<br /><span class="hero-accent">Kujtime për t'u mbajtur.</span></h1>
                 <p class="hero-copy mb-4">Mbaj të gjithë filmat e tu të preferuar në një vend dhe mos harro asnjë titull për mbrëmjen e radhës.</p>
-                <a class="btn btn-primary btn-lg px-4" asp-action="Create"><i class="bi bi-plus-lg me-2"></i>Shto një film</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="btn btn-primary btn-lg px-4" asp-action="Create"><i class="bi bi-plus-lg me-2"></i>Shto një film</a>
+                }
             </div>
             <div class="col-lg-5">
                 <div class="hero-art" aria-hidden="true">
@@ -64,7 +67,10 @@
             <div class="empty-icon"><i class="bi bi-film"></i></div>
             <h3>Koleksioni yt është bosh</h3>
             <p class="text-secondary">Shto filmin e parë dhe fillo listën tënde.</p>
-            <a class="btn btn-primary px-4" asp-action="Create"><i class="bi bi-plus-lg me-2"></i>Shto film</a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a class="btn btn-primary px-4" asp-action="Create"><i class="bi bi-plus-lg me-2"></i>Shto film</a>
+            }
         </div>
     }
     else
@@ -90,8 +96,11 @@
                     </div>
                     <div class="movie-actions">
                         <a class="action-link" asp-action="Details" asp-route-id="@movie.Id" aria-label="Detajet për @movie.Title" title="Detajet"><i class="bi bi-eye"></i></a>
-                        <a class="action-link" asp-action="Edit" asp-route-id="@movie.Id" aria-label="Redakto @movie.Title" title="Redakto"><i class="bi bi-pencil"></i></a>
-                        <a class="action-link action-delete" asp-action="Delete" asp-route-id="@movie.Id" aria-label="Fshi @movie.Title" title="Fshi"><i class="bi bi-trash3"></i></a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a class="action-link" asp-action="Edit" asp-route-id="@movie.Id" aria-label="Redakto @movie.Title" title="Redakto"><i class="bi bi-pencil"></i></a>
+                            <a class="action-link action-delete" asp-action="Delete" asp-route-id="@movie.Id" aria-label="Fshi @movie.Title" title="Fshi"><i class="bi bi-trash3"></i></a>
+                        }
                     </div>
                 </article>
             }
