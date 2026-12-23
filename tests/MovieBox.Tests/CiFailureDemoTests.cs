@@ -1,3 +1,4 @@
+using System.Net;
 using Xunit;
 
 namespace MovieBox.Tests;
@@ -5,8 +6,15 @@ namespace MovieBox.Tests;
 public class CiFailureDemoTests
 {
     [Fact]
-    public void DemonstratesIntentionalGitHubActionsFailure()
+    public async Task HomePageReturnsTheMovieCatalog()
     {
-        Assert.Fail("Intentional failure for the CI demonstration.");
+        using var factory = new MovieBoxApplicationFactory();
+        using var client = factory.CreateClient();
+
+        var response = await client.GetAsync("/");
+        var content = await response.Content.ReadAsStringAsync();
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("Interstellar", content);
     }
 }
