@@ -46,10 +46,11 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var database = scope.ServiceProvider.GetRequiredService<MovieBoxContext>();
+    var isNewDatabase = !(await database.Database.GetAppliedMigrationsAsync()).Any();
     await database.Database.MigrateAsync();
     await IdentityInitializer.InitializeAsync(app.Services, builder.Configuration);
 
-    if (!await database.Movies.AnyAsync())
+    if (isNewDatabase && !await database.Movies.AnyAsync())
     {
         database.Movies.AddRange(
             new Movie

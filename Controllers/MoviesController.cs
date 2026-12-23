@@ -81,13 +81,13 @@ public class MoviesController : Controller
     {
         if (id == null)
         {
-            return NotFound();
+            return NotFound("Filmi nuk u gjet.");
         }
 
         var movie = await _context.Movies.FirstOrDefaultAsync(item => item.Id == id);
         if (movie == null)
         {
-            return NotFound();
+            return NotFound("Filmi nuk u gjet.");
         }
 
         return View(movie);

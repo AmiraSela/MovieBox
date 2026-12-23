@@ -1,9 +1,22 @@
+using System.Net;
 using Xunit;
 
 namespace MovieBox.Tests;
 
 public class MovieReadAccessTests
 {
+    [Fact]
+    public async Task MissingMovieReturnsAlbanianNotFoundMessage()
+    {
+        using var factory = new MovieBoxApplicationFactory();
+        using var client = factory.CreateClient();
+
+        var response = await client.GetAsync("/Movies/Details/2147483647");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.Equal("Filmi nuk u gjet.", await response.Content.ReadAsStringAsync());
+    }
+
     [Fact]
     public async Task VisitorCanReadMoviesAndSeesNoManagementControls()
     {
