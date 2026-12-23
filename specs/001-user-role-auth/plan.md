@@ -142,8 +142,8 @@ project.
    additional character classes; use lockout on failed sign-in and Albanian messages.
 5. Replace `EnsureCreated()` with migration-based schema management. Baseline the
    existing Movies schema only after a backup and schema comparison, then apply an
-   Identity-only migration. New databases apply both migrations. Keep sample movie
-   initialization conditional on an empty Movies table.
+   Identity-only migration. New databases apply both migrations and receive sample movies;
+   existing empty catalogs remain empty on restart.
 6. Test authorization and data preservation using disposable SQLite databases. Never run
    a migration test against the user's live `moviebox.db`.
 

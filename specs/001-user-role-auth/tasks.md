@@ -41,7 +41,7 @@ Every task uses `- [ ] T### [P?] [US#?] Description with file path`.
 - [X] T006 [P] Add xUnit tests for disposable-database migration adoption in `tests/MovieBox.Tests/MovieMigrationTests.cs`; verify both a fresh database and an existing pre-Identity schema preserve `Movie.Id`, `Movie.Title`, `Movie.Genre`, `Movie.Year`, `Movie.IsWatched`, and `Movie.Notes` as defined in `data-model.md#movie`.
 - [X] T007 [P] Add xUnit tests for idempotent role and Admin initialization in `tests/MovieBox.Tests/IdentityInitializerTests.cs`, covering `Account.RoleMembership` in `data-model.md#account` and `Role.Name` and `Role.Permissions` in `data-model.md#role`.
 - [X] T008 Implement idempotent role and optional Admin initialization in `Data/IdentityInitializer.cs`; create only the `Admin` and `User` roles, assign memberships according to `data-model.md#account` (`Account.Email`, `Account.Password`, and `Account.RoleMembership`) and `data-model.md#role` (`Role.Name` and `Role.Permissions`), and read bootstrap credentials only from protected configuration.
-- [X] T009 Configure Identity, cookie authentication, authorization middleware, migration application, and conditional sample-movie seeding in `Program.cs`; replace `EnsureCreated()`, apply migrations before seeding roles or movies, retain the empty-Movies seed guard, and configure `Account.Password` and `Account.LockoutState` per `data-model.md#account`.
+- [X] T009 Configure Identity, cookie authentication, authorization middleware, migration application, and sample-movie seeding for new databases in `Program.cs`; replace `EnsureCreated()`, apply migrations before seeding roles or movies, preserve existing empty catalogs, and configure `Account.Password` and `Account.LockoutState` per `data-model.md#account`.
 
 **Checkpoint**: A fresh disposable database can be initialized, an existing schema can be baselined safely, and shared Identity services are ready. No user story may bypass the migration-preservation checks.
 
@@ -252,4 +252,4 @@ considering the feature ready for users.
 - `data-model.md` is the canonical source for all constrained Account, Role, and Movie
   fields; implementing tasks cite each applicable `Entity.field`.
 - No Azure resource or deployment task is included.
-- `tasks.md` is a plan only; none of these implementation tasks have been executed.
+- The checked tasks have been implemented; later convergence fixes preserve their intent.

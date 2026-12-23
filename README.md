@@ -38,8 +38,9 @@ dotnet run --project .\MovieBox.csproj
 ```
 
 Hap adresën lokale që shfaq `dotnet run` në terminal. Në nisje, aplikacioni zbaton
-migrimet e bazës së të dhënave dhe krijon `moviebox.db` sipas nevojës. Nëse katalogu
-është bosh, shtohen disa filma shembull.
+migrimet dhe krijon `moviebox.db` sipas nevojës. Vetëm një bazë e re mbushet me filma
+shembull; një katalog ekzistues bosh mbetet bosh. Për një bazë të vjetër pa migrime,
+ruaj një kopje rezervë dhe ndiq procedurën e migrimit te udhëzuesi më poshtë.
 
 ### Llogaria Admin për testim lokal
 
@@ -47,14 +48,22 @@ Përdor User Secrets për kredencialet fillestare të administratorit; mos i ven
 kod ose në Git:
 
 ```powershell
-dotnet user-secrets init --project .\MovieBox.csproj
-dotnet user-secrets set "BootstrapAdmin:Email" "admin@example.com" --project .\MovieBox.csproj
-dotnet user-secrets set "BootstrapAdmin:Password" "<fjalëkalim-i-fortë-me-të-paktën-12-karaktere>" --project .\MovieBox.csproj
+$email = Read-Host "Emaili i administratorit"
+$password = Read-Host "Fjalëkalimi i administratorit" -AsSecureString
+@{
+    "BootstrapAdmin:Email" = $email
+    "BootstrapAdmin:Password" = [System.Net.NetworkCredential]::new("", $password).Password
+} | ConvertTo-Json -Compress | dotnet user-secrets set --project .\MovieBox.csproj
+Remove-Variable email, password
 ```
 
 Konfiguro të dyja vlerat. Aplikacioni krijon llogarinë Admin gjatë nisjes; regjistrimi
 publik nuk mund të japë këtë rol. Rolet e zakonshme krijohen automatikisht. Fjalëkalimi
-duhet të ketë të paktën 12 karaktere.
+duhet të ketë të paktën 12 karaktere. Futja e fjalëkalimit është e fshehur, por User
+Secrets nuk është ruajtje e enkriptuar. Hiq vlerat e përkohshme pas krijimit të
+administratorit me `dotnet user-secrets remove "BootstrapAdmin:Email" --project .\MovieBox.csproj`
+dhe `dotnet user-secrets remove "BootstrapAdmin:Password" --project .\MovieBox.csproj`.
+Ndryshimi i këtyre vlerave nuk rivendos fjalëkalimin e një llogarie ekzistuese.
 
 Për udhëzime të hollësishme dhe verifikim të sigurt të migrimeve, shih
 [udhëzuesin e autentikimit](./specs/001-user-role-auth/quickstart.md).
@@ -76,8 +85,8 @@ Ekzekuto të gjitha testet xUnit nga rrënja e projektit:
 dotnet test .\tests\MovieBox.Tests\MovieBox.Tests.csproj
 ```
 
-Paketa aktuale përmban **31 teste** për autentikimin, autorizimin, migrimet, kërkimin,
-filtrat, renditjen dhe sjelljen e katalogut.
+Testet mbulojnë autentikimin, autorizimin, migrimet, kërkimin, filtrat, renditjen dhe
+sjelljen e katalogut. Ato përdorin baza të përkohshme dhe jo `moviebox.db` lokale.
 
 ## GitHub Actions dhe Spec Kit
 
@@ -96,35 +105,26 @@ detyrat e zbatimit dhe verifikimin.
 Konfigurimi i ripërdorshëm i Specify CLI ruhet në `.specify/`, ndërsa aftësitë e
 GitHub Copilot për komandat Spec Kit ruhen në `.github/skills/`.
 
-## Promptimi i drejtpërdrejtë dhe zhvillimi i drejtuar nga specifikimi
+## Krahasimi A/B i mënyrave të zhvillimit
 
-| Qasja | Dëshmi nga MovieBox | Rezultati praktik |
+| Aspekti | A: promptim i drejtpërdrejtë | B: zhvillim sipas specifikimit |
 |---|---|---|
-| Promptim i drejtpërdrejtë me AI | Kërkesat fillestare për autentikimin dhe kërkimin u shprehën si udhëzime në gjuhë natyrore. | Një mënyrë e drejtpërdrejtë për të përshkruar qëllimin dhe kufizimet; prompti vetë nuk krijon automatikisht dokumente të qëndrueshme për gjurmimin e punës. |
-| Zhvillim i drejtuar nga specifikimi (SDD) | U krijuan specifikimet, planet dhe listat e detyrave te `specs/001-user-role-auth/` dhe `specs/002-movie-search-filter/`; zbatimi u kontrollua me 31 teste dhe CI. | Kërkesat u ndanë në hapa të verifikueshëm, me lidhje më të qarta mes sjelljes së kërkuar, zbatimit dhe testeve. |
+| Kërkesat | Qëllimi dhe kufizimet përshkruhen në kërkesën e përdoruesit. | Specifikimet në `specs/` regjistrojnë skenarët dhe kriteret e pranimit. |
+| Planifikimi | Hapat teknikë duhet të sqarohen gjatë bisedës. | Planet dhe detyrat lidhin kërkesat me skedarët dhe testet përkatëse. |
+| Verifikimi | Një përgjigje ose ndryshim kërkon kontroll të veçantë. | Testet xUnit, CI dhe analiza e konvergjencës verifikojnë sjelljen dhe zbulojnë mospërputhje. |
+| Kufizimi | Prompti nuk është vetë dokumentacion i qëndrueshëm. | Dokumentet duhet të përditësohen dhe kutitë e shënuara nuk provojnë vetë që kodi funksionon. |
 
-Në këtë projekt, promptimi shërbeu për të nisur dhe sqaruar kërkesat, ndërsa Spec Kit i
-ktheu ato në dokumente pune dhe kritere të kontrollueshme. Testet dhe CI ofrojnë mënyrë
-të përsëritshme për të kontrolluar funksionalitetin ekzistues. Përvoja tregon gjithashtu
-se gatishmëria e kodit nuk garanton publikim: vendosja në Azure mbetet e bllokuar nga
-kufizimet e kuotës së abonimit Azure for Students.
+Krahasimi bazohet në dokumentet dhe testet e projektit, jo në një eksperiment të matur
+me kohë ose produktivitet.
 
-## Vendosja në Azure
+## Reflektim teknik
 
-Aktualisht nuk është vendosur asnjë burim Azure. Kuota e disponueshme e App Service në
-abonimin Azure for Students nuk mjafton për vendosjen e aplikacionit. Nuk është krijuar
-burim me pagesë dhe aplikacioni nuk është publikuar.
-
-Workflow-i [CD për Azure App Service](./.github/workflows/azure-cd.yml) është manual
-dhe i çaktivizuar si parazgjedhje. Ai kërkon që të jenë konfiguruar:
-
-1. Variabla e depos `AZURE_DEPLOYMENT_ENABLED=true`.
-2. Variabla e depos `AZURE_WEBAPP_NAME` me emrin e aplikacionit ekzistues.
-3. Sekreti i depos `AZURE_WEBAPP_PUBLISH_PROFILE` me profilin e publikimit.
-4. Konfirmimi `enable_deployment` gjatë nisjes manuale të workflow-it.
-
-Mos e aktivizo workflow-in derisa abonimi të ketë kuotë dhe objektivi i App Service të
-jetë konfiguruar e miratuar. Për SQLite në App Service, cakto veçmas cilësimin
-`ConnectionStrings__MovieBoxConnection` me vlerën `Data Source=/home/data/moviebox.db`.
-Aplikacioni krijon drejtorinë e bazës së të dhënave gjatë nisjes; kjo nuk krijon vetë
-burime Azure.
+MovieBox filloi me një katalog të thjeshtë filmash dhe u zgjerua gradualisht.
+Ndarja MVC e mbajti të qartë përgjegjësinë e kontrolluesve, modeleve dhe pamjeve.
+ASP.NET Core Identity shmangu krijimin e një mekanizmi të veçantë për fjalëkalimet.
+Kufizimi i veprimeve të administratorit në server është më i sigurt sesa vetëm fshehja e butonave.
+Migrimet kërkuan kujdes të veçantë për të ruajtur filmat e bazës ekzistuese.
+Spec Kit ndihmoi në lidhjen e kërkesave me detyrat dhe rastet e testimit.
+Kontrolli i konvergjencës tregoi se një detyrë e shënuar si e përfunduar mund të fshehë një mangësi.
+Testet automatike dhe CI ndihmojnë në zbulimin e regresioneve pas ndryshimeve.
+Vendosja në Azure mbetet e bllokuar nga kufizimet e kuotës së abonimit Azure for Students.

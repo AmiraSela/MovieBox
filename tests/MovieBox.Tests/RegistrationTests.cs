@@ -22,6 +22,7 @@ public class RegistrationTests
 
         Assert.DoesNotContain("name=\"Role\"", registerPage);
         Assert.DoesNotContain("name=\"RoleMembership\"", registerPage);
+        Assert.Contains("Fjalëkalimi duhet të ketë të paktën 12 karaktere.", WebUtility.HtmlDecode(registerPage));
 
         var response = await client.PostAsync(
             "/Account/Register",
