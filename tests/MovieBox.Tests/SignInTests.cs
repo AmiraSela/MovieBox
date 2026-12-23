@@ -53,6 +53,68 @@ public class SignInTests
     }
 
     [Fact]
+    public async Task ProductionRegistrationLoginAndLogoutUseSecureAuthenticationCookie()
+    {
+        using var factory = new MovieBoxApplicationFactory(
+            useTestAuthentication: false,
+            environment: "Production");
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            AllowAutoRedirect = false,
+            BaseAddress = new Uri("https://localhost")
+        });
+
+        var registerPage = await client.GetStringAsync("/Account/Register");
+        var registerToken = MovieTestData.GetAntiforgeryToken(registerPage);
+        var registerResponse = await client.PostAsync(
+            "/Account/Register",
+            new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = registerToken,
+                ["Email"] = "production-signin@example.test",
+                ["Password"] = "Secure-test-User-2026!",
+                ["ConfirmPassword"] = "Secure-test-User-2026!"
+            }));
+
+        Assert.Equal(HttpStatusCode.Redirect, registerResponse.StatusCode);
+        Assert.Equal("/Account/Login", registerResponse.Headers.Location?.ToString());
+
+        var loginPage = await client.GetStringAsync("/Account/Login");
+        var loginToken = MovieTestData.GetAntiforgeryToken(loginPage);
+        var loginResponse = await client.PostAsync(
+            "/Account/Login",
+            new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = loginToken,
+                ["Email"] = "production-signin@example.test",
+                ["Password"] = "Secure-test-User-2026!"
+            }));
+
+        Assert.Equal(HttpStatusCode.Redirect, loginResponse.StatusCode);
+        var authenticationCookie = Assert.Single(
+            loginResponse.Headers.GetValues("Set-Cookie"),
+            cookie => cookie.StartsWith(
+                ".AspNetCore.Identity.Application=",
+                StringComparison.Ordinal));
+        Assert.Contains("; secure", authenticationCookie, StringComparison.OrdinalIgnoreCase);
+
+        var home = await client.GetStringAsync("/");
+        Assert.Contains("Dil nga llogaria", home);
+        var logoutToken = MovieTestData.GetAntiforgeryToken(home);
+        var logoutResponse = await client.PostAsync(
+            "/Account/Logout",
+            new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = logoutToken
+            }));
+
+        Assert.Equal(HttpStatusCode.Redirect, logoutResponse.StatusCode);
+        var signedOutResponse = await client.GetAsync("/Movies/Create");
+        Assert.Equal(HttpStatusCode.Redirect, signedOutResponse.StatusCode);
+        Assert.StartsWith("/Account/Login", signedOutResponse.Headers.Location?.AbsolutePath);
+    }
+
+    [Fact]
     public async Task UnknownEmailWrongPasswordAndLockoutUseTheSameGenericMessage()
     {
         using var factory = new MovieBoxApplicationFactory(useTestAuthentication: false);

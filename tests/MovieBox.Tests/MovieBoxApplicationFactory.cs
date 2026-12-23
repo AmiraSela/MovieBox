@@ -18,10 +18,12 @@ public sealed class MovieBoxApplicationFactory : WebApplicationFactory<Program>
 {
     private readonly string _databasePath = Path.Combine(Path.GetTempPath(), $"moviebox-tests-{Guid.NewGuid():N}.db");
     private readonly bool _useTestAuthentication;
+    private readonly string _environment;
 
-    public MovieBoxApplicationFactory(bool useTestAuthentication = true)
+    public MovieBoxApplicationFactory(bool useTestAuthentication = true, string environment = "Testing")
     {
         _useTestAuthentication = useTestAuthentication;
+        _environment = environment;
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -32,7 +34,7 @@ public sealed class MovieBoxApplicationFactory : WebApplicationFactory<Program>
             Pooling = false
         }.ToString();
 
-        builder.UseEnvironment("Testing");
+        builder.UseEnvironment(_environment);
         builder.ConfigureAppConfiguration((_, configuration) =>
         {
             configuration.AddInMemoryCollection(new Dictionary<string, string?>

@@ -88,6 +88,25 @@ dotnet test .\tests\MovieBox.Tests\MovieBox.Tests.csproj
 Testet mbulojnë autentikimin, autorizimin, migrimet, kërkimin, filtrat, renditjen dhe
 sjelljen e katalogut. Ato përdorin baza të përkohshme dhe jo `moviebox.db` lokale.
 
+## Render Free me Docker
+
+Krijo një Web Service në Render dhe zgjidh Dockerfile-in në rrënjën e depos. Imazhi
+dëgjon në `0.0.0.0:$PORT`; nëse `PORT` nuk caktohet lokalisht, përdoret porta `10000`.
+Render përfundon TLS-në për lidhjet HTTPS. Përdor URL-në publike HTTPS të Render për
+regjistrim dhe hyrje.
+Cookie-ja e autentikimit e Identity shënohet `Secure` në mjedisin `Production`; në
+mjediset e tjera siguria e saj ndjek skemën e kërkesës për të ruajtur zhvillimin lokal.
+
+SQLite përdor `/tmp/moviebox.db`, një shteg të shkrueshëm brenda kontejnerit. Kjo bazë
+është e përkohshme: hapësira e Render Free nuk garanton ruajtjen e saj pas rinisjes ose
+publikimit të ri. Përdore vetëm për demonstrim ose testim; filmat dhe llogaritë mund të
+humbasin. Për të dhëna të qëndrueshme duhet një shërbim ruajtjeje i përshtatshëm.
+
+Nëse nevojitet llogaria fillestare Admin, vendos `BootstrapAdmin__Email` dhe
+`BootstrapAdmin__Password` si variabla private të mjedisit në Render. Konfiguroji të dyja
+së bashku; mos i vendos në kod, README, imazh Docker ose depo. Mund të mbishkruash
+`ConnectionStrings__MovieBoxConnection`, por përdor vetëm një shteg të shkrueshëm.
+
 ## GitHub Actions dhe Spec Kit
 
 Workflow-i [CI](./.github/workflows/ci.yml) ekzekutohet për dërgimet në `main` dhe për
