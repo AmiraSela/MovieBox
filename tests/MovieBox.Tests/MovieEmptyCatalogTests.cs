@@ -21,7 +21,7 @@ public class MovieEmptyCatalogTests
         using var client = factory.CreateClient();
         var list = await client.GetStringAsync("/");
 
-        Assert.Contains("Koleksioni yt është bosh", list);
+        Assert.Contains("Katalogu është bosh", list);
         Assert.DoesNotContain("href=\"/Movies/Create\"", list);
     }
 
@@ -40,7 +40,7 @@ public class MovieEmptyCatalogTests
         using var client = restartedFactory.CreateClient();
         var list = await client.GetStringAsync("/");
 
-        Assert.Contains("Koleksioni yt është bosh", list);
+        Assert.Contains("Katalogu është bosh", list);
         using var scopeAfterRestart = restartedFactory.Services.CreateScope();
         var restartedContext = scopeAfterRestart.ServiceProvider.GetRequiredService<MovieBoxContext>();
         Assert.Empty(await restartedContext.Movies.ToListAsync());

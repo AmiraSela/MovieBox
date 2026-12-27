@@ -1,7 +1,18 @@
-# Formular bosh për testimin e përdorshmërisë — SC-005
+# Testimi i përdorshmërisë — SC-005
 
-Ky formular shërben për të regjistruar rezultatet e vëzhguara. Nuk përmban rezultate
-të plotësuara.
+Ky formular shërben për të regjistruar informacionin e raportuar dhe rezultatet
+individuale të vëzhguara.
+
+## Informacioni i raportuar
+
+- Është raportuar se 10 pjesëmarrës testuan MovieBox dhe se koha e përfundimit ishte
+  afërsisht 10 sekonda. Nuk është përcaktuar nëse kjo kohë është mesatare apo një
+  përmbledhje tjetër.
+- Kohët dhe rezultatet individuale nuk janë regjistruar. Nuk është dokumentuar sa
+  pjesëmarrës përfunduan regjistrimin, hyrjen dhe daljen pa ndihmë brenda pesë minutave,
+  ose nëse të gjithë ishin përdorues për herë të parë.
+- **SC-005 mbetet i paverifikuar**: informacioni i raportuar nuk mjafton për të
+  përcaktuar nëse të paktën 9 nga 10 pjesëmarrës e përmbushën kriterin.
 
 ## Protokolli
 

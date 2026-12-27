@@ -1,3 +1,4 @@
+using System.Data.Common;
 using System.Net;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Identity;
@@ -26,6 +27,7 @@ public class RegistrationTests
 
         Assert.DoesNotContain("name=\"Role\"", registerPage);
         Assert.DoesNotContain("name=\"RoleMembership\"", registerPage);
+        Assert.Contains("Krijo një llogari për t'u identifikuar në MovieBox.", WebUtility.HtmlDecode(registerPage));
         Assert.Contains("Fjalëkalimi duhet të ketë të paktën 12 karaktere.", WebUtility.HtmlDecode(registerPage));
 
         var response = await client.PostAsync(
@@ -168,16 +170,96 @@ public class RegistrationTests
     }
 
     [Fact]
+    public async Task ApostropheEmailCanRegisterAndSignInWithoutDuplicatingExistingAccounts()
+    {
+        using var factory = new MovieBoxApplicationFactory(useTestAuthentication: false);
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            AllowAutoRedirect = false
+        });
+        var token = MovieTestData.GetAntiforgeryToken(await client.GetStringAsync("/Account/Register"));
+        var moviesBefore = await MovieTestData.GetSnapshotAsync(factory);
+        var existing = await client.PostAsync("/Account/Register", new FormUrlEncodedContent(
+            RegistrationForm(token, "existing@example.test", "Existing-password-2026!")));
+        var registration = await client.PostAsync("/Account/Register", new FormUrlEncodedContent(
+            RegistrationForm(token, "o'connor@example.test", "Sample-password-2026!")));
+        var duplicate = await client.PostAsync("/Account/Register", new FormUrlEncodedContent(
+            RegistrationForm(token, "O'CONNOR@example.test", "Other-password-2026!")));
+
+        Assert.Equal(HttpStatusCode.Redirect, existing.StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect, registration.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, duplicate.StatusCode);
+        Assert.Single(Regex.Matches(
+            WebUtility.HtmlDecode(await duplicate.Content.ReadAsStringAsync()),
+            Regex.Escape("Ky email është përdorur tashmë.")));
+        using var scope = factory.Services.CreateScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = await userManager.FindByEmailAsync("O'CONNOR@example.test");
+        var existingUser = await userManager.FindByEmailAsync("existing@example.test");
+        Assert.NotNull(user);
+        Assert.NotNull(existingUser);
+        Assert.Equal(new[] { "User" }, await userManager.GetRolesAsync(user));
+        Assert.Equal(new[] { "User" }, await userManager.GetRolesAsync(existingUser));
+        Assert.True(await userManager.CheckPasswordAsync(existingUser, "Existing-password-2026!"));
+        Assert.Equal(2, await scope.ServiceProvider.GetRequiredService<MovieBoxContext>().Users.CountAsync());
+        Assert.Equal(moviesBefore, await MovieTestData.GetSnapshotAsync(factory));
+
+        var loginToken = MovieTestData.GetAntiforgeryToken(await client.GetStringAsync("/Account/Login"));
+        var login = await client.PostAsync("/Account/Login", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["__RequestVerificationToken"] = loginToken,
+            ["Email"] = "O'CONNOR@example.test",
+            ["Password"] = "Sample-password-2026!"
+        }));
+        Assert.Equal(HttpStatusCode.Redirect, login.StatusCode);
+        Assert.Contains("Dil nga llogaria", await client.GetStringAsync("/"));
+    }
+
+    [Fact]
+    public async Task RoleAssignmentExceptionRollsBackNewAccountWithoutChangingExistingData()
+    {
+        var interceptor = new RoleAssignmentFailureInterceptor();
+        using var factory = new MovieBoxApplicationFactory(useTestAuthentication: false, interceptor: interceptor);
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            AllowAutoRedirect = false
+        });
+        var token = MovieTestData.GetAntiforgeryToken(await client.GetStringAsync("/Account/Register"));
+        var moviesBefore = await MovieTestData.GetSnapshotAsync(factory);
+        var existing = await client.PostAsync("/Account/Register", new FormUrlEncodedContent(
+            RegistrationForm(token, "existing@example.test", "Existing-password-2026!")));
+        Assert.Equal(HttpStatusCode.Redirect, existing.StatusCode);
+        interceptor.Enabled = true;
+
+        var exception = await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            client.PostAsync("/Account/Register", new FormUrlEncodedContent(
+                RegistrationForm(token, "failure@example.test", "Sample-password-2026!"))));
+        Assert.Equal("Gabim i simuluar gjatë caktimit të rolit.", exception.Message);
+
+        using var scope = factory.Services.CreateScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        Assert.Null(await userManager.FindByEmailAsync("failure@example.test"));
+        var existingUser = await userManager.FindByEmailAsync("existing@example.test");
+        Assert.NotNull(existingUser);
+        Assert.Equal(new[] { "User" }, await userManager.GetRolesAsync(existingUser));
+        Assert.True(await userManager.CheckPasswordAsync(existingUser, "Existing-password-2026!"));
+        Assert.Equal(1, await scope.ServiceProvider.GetRequiredService<MovieBoxContext>().Users.CountAsync());
+        Assert.Equal(moviesBefore, await MovieTestData.GetSnapshotAsync(factory));
+    }
+
+    [Fact]
     public async Task ConcurrentDuplicateRegistrationsCreateOnlyOneAccount()
     {
+        var interceptor = new ConcurrentRegistrationInterceptor();
         using var factory = new MovieBoxApplicationFactory(
             useTestAuthentication: false,
-            interceptor: new ConcurrentRegistrationInterceptor());
+            interceptor: interceptor);
         using var firstClient = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
         using var secondClient = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
         var firstToken = MovieTestData.GetAntiforgeryToken(await firstClient.GetStringAsync("/Account/Register"));
         var secondToken = MovieTestData.GetAntiforgeryToken(await secondClient.GetStringAsync("/Account/Register"));
         var moviesBefore = await MovieTestData.GetSnapshotAsync(factory);
+        interceptor.Enabled = true;
 
         var responses = await Task.WhenAll(
             firstClient.PostAsync("/Account/Register", new FormUrlEncodedContent(
@@ -208,18 +290,38 @@ public class RegistrationTests
         ["ConfirmPassword"] = password
     };
 
-    private sealed class ConcurrentRegistrationInterceptor : SaveChangesInterceptor
+    private sealed class RoleAssignmentFailureInterceptor : SaveChangesInterceptor
     {
-        private readonly TaskCompletionSource _bothReady = new(TaskCreationOptions.RunContinuationsAsynchronously);
-        private int _count;
+        public bool Enabled { get; set; }
 
-        public override async ValueTask<InterceptionResult<int>> SavingChangesAsync(
+        public override ValueTask<InterceptionResult<int>> SavingChangesAsync(
             DbContextEventData eventData,
             InterceptionResult<int> result,
             CancellationToken cancellationToken = default)
         {
-            if (eventData.Context!.ChangeTracker.Entries<ApplicationUser>()
+            if (Enabled && eventData.Context!.ChangeTracker.Entries<IdentityUserRole<string>>()
                 .Any(entry => entry.State == EntityState.Added))
+            {
+                throw new InvalidOperationException("Gabim i simuluar gjatë caktimit të rolit.");
+            }
+
+            return ValueTask.FromResult(result);
+        }
+    }
+
+    private sealed class ConcurrentRegistrationInterceptor : DbConnectionInterceptor
+    {
+        private readonly TaskCompletionSource _bothReady = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private int _count;
+        public bool Enabled { get; set; }
+
+        public override async ValueTask<InterceptionResult> ConnectionOpeningAsync(
+            DbConnection connection,
+            ConnectionEventData eventData,
+            InterceptionResult result,
+            CancellationToken cancellationToken = default)
+        {
+            if (Enabled && Volatile.Read(ref _count) < 2)
             {
                 if (Interlocked.Increment(ref _count) == 2)
                 {

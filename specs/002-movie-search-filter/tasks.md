@@ -34,7 +34,7 @@ description: "Implementation tasks for Movie Search and Filtering"
 
 ### Implementation for User Story 1
 
-- [X] T002 [US1] Create `Models/MovieSearchViewModel.cs` with optional title and genre criteria, an ordered movie-result collection, and Albanian validation; define `MovieSearchViewModel.Title` and its maximum length by citing `data-model.md#MovieSearchViewModel.Title`, and define `MovieSearchViewModel.Genre` and its maximum length by citing `data-model.md#MovieSearchViewModel.Genre`.
+- [X] T002 [US1] Create `Models/MovieSearchViewModel.cs` with optional title and genre criteria, an ordered movie-result collection, and Albanian validation; define `MovieSearchViewModel.Title` and `MovieSearchViewModel.Genre` and their maximum lengths according to their respective field definitions in `data-model.md#moviesearchviewmodel`.
 - [X] T003 [P] [US1] Bind title/genre criteria in the public `Index` action, trim and partially match them case-insensitively, and retain descending-year ordering in `Controllers/MoviesController.cs`.
 - [X] T004 [P] [US1] Add Albanian title/genre search controls and validation feedback to `Views/Movies/Index.cshtml`, retaining existing movie content and role-based management controls.
 
@@ -54,7 +54,7 @@ description: "Implementation tasks for Movie Search and Filtering"
 
 ### Implementation for User Story 2
 
-- [X] T006 [US2] Add the `all`, `watched`, and `unwatched` selection to `MovieSearchViewModel.WatchedStatus`, default it to all, and validate allowed values with Albanian feedback, following `data-model.md#MovieSearchViewModel.WatchedStatus` in `Models/MovieSearchViewModel.cs`.
+- [X] T006 [US2] Add the `all`, `watched`, and `unwatched` selection to `MovieSearchViewModel.WatchedStatus`, default it to all, and validate allowed values with Albanian feedback, following that field's definition in `data-model.md#moviesearchviewmodel` in `Models/MovieSearchViewModel.cs`.
 - [X] T007 [P] [US2] Apply the validated watched-status choice to the existing filter results without changing the existing sort in `Controllers/MoviesController.cs`.
 - [X] T008 [P] [US2] Add the Albanian watched-status select and option labels to `Views/Movies/Index.cshtml`, retaining current filter values when displaying validation feedback.
 
@@ -74,7 +74,7 @@ description: "Implementation tasks for Movie Search and Filtering"
 
 ### Implementation for User Story 3
 
-- [X] T010 [P] [US3] Compose all valid criteria, preserve descending-year order, and return the correct result/validation state for combined and unmatched searches in `Controllers/MoviesController.cs`.
+- [X] T010 [P] [US3] Compose all valid criteria and return the matching, descending-year-ordered `MovieSearchViewModel.Movies` per its definition in `data-model.md#moviesearchviewmodel`, with the correct result/validation state for combined and unmatched searches in `Controllers/MoviesController.cs`.
 - [X] T011 [P] [US3] Add an Albanian reset action that returns to the unfiltered list, a distinct filtered no-results message, and the existing empty-catalog state in `Views/Movies/Index.cshtml`.
 
 **Checkpoint**: Combined filters require every active criterion to match; reset returns the entire sorted list and all role behavior remains unchanged.

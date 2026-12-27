@@ -20,7 +20,7 @@
             </button>
             <div class="collapse navbar-collapse" id="mainNavigation">
                 <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-                    <a class="nav-link" asp-controller="Movies" asp-action="Index">Filmat e mi</a>
+                    <a class="nav-link" asp-controller="Movies" asp-action="Index">Katalogu i filmave</a>
                     @if (User.IsInRole("Admin"))
                     {
                         <a class="btn btn-light btn-sm fw-semibold px-3" asp-controller="Movies" asp-action="Create">
@@ -50,7 +50,7 @@
 
     <footer class="app-footer">
         <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
-            <span>MovieBox <span class="footer-dot">·</span> Koleksioni yt personal i filmave</span>
+            <span>MovieBox <span class="footer-dot">·</span> Katalogu i përbashkët i filmave</span>
             <span>Ndërtuar për adhuruesit e filmit</span>
         </div>
     </footer>

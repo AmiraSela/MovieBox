@@ -93,13 +93,14 @@ dotnet test .\tests\MovieBox.Tests\MovieBox.Tests.csproj
 Testet mbulojnë autentikimin, autorizimin, migrimet, kërkimin, filtrat, renditjen dhe
 sjelljen e katalogut. Ato përdorin baza të përkohshme dhe jo `moviebox.db` lokale.
 
-Testimi i fundit automatik lokal më 27 dhjetor 2026: **38 të kaluara, 0 të dështuara,
+Testimi i fundit automatik lokal më 27 dhjetor 2026: **40 të kaluara, 0 të dështuara,
 0 të anashkaluara**. Ky rezultat nuk përfaqëson testim të mjedisit të publikuar.
 
-Verifikimi manual mbetet në pritje: studimi SC-005 i autentikimit me 10 pjesëmarrës
-([formulari bosh](./specs/001-user-role-auth/usability-test-template.md)) dhe shqyrtimi
-nga një folës i rrjedhshëm i shqipes i etiketave dhe mesazheve të kërkimit. Nuk janë
-regjistruar rezultate për këto verifikime.
+Për SC-005 të autentikimit janë raportuar 10 pjesëmarrës dhe një kohë përfundimi rreth
+10 sekonda, por nuk janë regjistruar rezultate individuale të mjaftueshme për të
+verifikuar kriterin ([formulari](./specs/001-user-role-auth/usability-test-template.md)).
+Shqyrtimi nga një folës i rrjedhshëm i shqipes i etiketave dhe mesazheve të kërkimit
+mbetet gjithashtu në pritje.
 
 ## Render Free me Docker
 

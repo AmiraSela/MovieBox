@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using MovieBox.Data;
 using MovieBox.Models;
 using MovieBox.Models.Account;
 
@@ -13,13 +14,16 @@ public class AccountController : Controller
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
+    private readonly MovieBoxContext _database;
 
     public AccountController(
         UserManager<ApplicationUser> userManager,
-        SignInManager<ApplicationUser> signInManager)
+        SignInManager<ApplicationUser> signInManager,
+        MovieBoxContext database)
     {
         _userManager = userManager;
         _signInManager = signInManager;
+        _database = database;
     }
 
     [AllowAnonymous]
@@ -50,6 +54,7 @@ public class AccountController : Controller
             Email = email,
             UserName = email
         };
+        await using var transaction = await _database.Database.BeginTransactionAsync();
         IdentityResult createResult;
         try
         {
@@ -71,17 +76,11 @@ public class AccountController : Controller
         var roleResult = await _userManager.AddToRoleAsync(user, "User");
         if (!roleResult.Succeeded)
         {
-            var deleteResult = await _userManager.DeleteAsync(user);
-            if (!deleteResult.Succeeded)
-            {
-                var deletionErrors = string.Join(", ", deleteResult.Errors.Select(error => error.Code));
-                throw new InvalidOperationException($"Nuk mund të anulohet regjistrimi i papërfunduar: {deletionErrors}");
-            }
-
             AddRegistrationErrors(ModelState, roleResult);
             return View(model);
         }
 
+        await transaction.CommitAsync();
         TempData["StatusMessage"] = "Llogaria u krijua me sukses. Tani mund të identifikoheni.";
         return RedirectToAction(nameof(Login));
     }

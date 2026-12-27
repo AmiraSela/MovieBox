@@ -253,3 +253,8 @@ considering the feature ready for users.
   fields; implementing tasks cite each applicable `Entity.field`.
 - No Azure resource or deployment task is included.
 - The checked tasks have been implemented; later convergence fixes preserve their intent.
+
+## Phase 8: Convergence
+
+- [X] T030 Accept valid email addresses rejected by Identity username validation in `Controllers/AccountController.cs` and `Program.cs`, preserving existing accounts and adding regression coverage in `tests/MovieBox.Tests/RegistrationTests.cs` per FR-001 (partial).
+- [X] T031 Make account creation and User-role assignment atomic, including when role assignment throws, and add an isolated-database failure regression in `Controllers/AccountController.cs` and `tests/MovieBox.Tests/RegistrationTests.cs` per FR-003 and `data-model.md#account` (partial).

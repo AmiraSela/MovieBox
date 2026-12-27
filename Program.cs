@@ -25,6 +25,8 @@ builder.Services.AddDbContext<MovieBoxContext>(options =>
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
         options.User.RequireUniqueEmail = true;
+        // Emri i përdoruesit është emaili, i cili validohet veçmas.
+        options.User.AllowedUserNameCharacters = string.Empty;
         options.Password.RequiredLength = 12;
         options.Password.RequireDigit = false;
         options.Password.RequireLowercase = false;
