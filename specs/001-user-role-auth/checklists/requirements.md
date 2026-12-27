@@ -26,10 +26,10 @@
 
 - [x] All functional requirements have clear acceptance criteria
 - [x] User scenarios cover primary flows
-- [x] Feature meets measurable outcomes defined in Success Criteria
+- [ ] Feature meets measurable outcomes defined in Success Criteria
 - [x] No implementation details leak into specification
 
 ## Notes
 
-- All checklist criteria were reviewed and pass; no clarification markers remain.
+- Automated and specification-quality checks are recorded above. Ten participants and an approximate completion time were reported, but individual outcomes and times are not recorded; SC-005 remains unverified and the measurable-outcomes item remains unchecked.
 - The password minimum and public movie-browsing behavior are documented assumptions for review.

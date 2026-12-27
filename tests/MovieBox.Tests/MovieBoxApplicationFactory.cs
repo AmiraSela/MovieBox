@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using MovieBox.Data;
 using System.Security.Claims;
 
@@ -18,10 +19,17 @@ public sealed class MovieBoxApplicationFactory : WebApplicationFactory<Program>
 {
     private readonly string _databasePath = Path.Combine(Path.GetTempPath(), $"moviebox-tests-{Guid.NewGuid():N}.db");
     private readonly bool _useTestAuthentication;
+    private readonly string _environment;
+    private readonly IInterceptor? _interceptor;
 
-    public MovieBoxApplicationFactory(bool useTestAuthentication = true)
+    public MovieBoxApplicationFactory(
+        bool useTestAuthentication = true,
+        string environment = "Testing",
+        IInterceptor? interceptor = null)
     {
         _useTestAuthentication = useTestAuthentication;
+        _environment = environment;
+        _interceptor = interceptor;
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -32,7 +40,7 @@ public sealed class MovieBoxApplicationFactory : WebApplicationFactory<Program>
             Pooling = false
         }.ToString();
 
-        builder.UseEnvironment("Testing");
+        builder.UseEnvironment(_environment);
         builder.ConfigureAppConfiguration((_, configuration) =>
         {
             configuration.AddInMemoryCollection(new Dictionary<string, string?>
@@ -46,7 +54,14 @@ public sealed class MovieBoxApplicationFactory : WebApplicationFactory<Program>
             services.RemoveAll<DbContextOptions<MovieBoxContext>>();
             services.RemoveAll<IDbContextOptionsConfiguration<MovieBoxContext>>();
             services.RemoveAll<MovieBoxContext>();
-            services.AddDbContext<MovieBoxContext>(options => options.UseSqlite(connectionString));
+            services.AddDbContext<MovieBoxContext>(options =>
+            {
+                options.UseSqlite(connectionString);
+                if (_interceptor is not null)
+                {
+                    options.AddInterceptors(_interceptor);
+                }
+            });
 
             if (_useTestAuthentication)
             {

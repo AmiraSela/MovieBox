@@ -7,9 +7,9 @@
     <div class="form-card mx-auto">
         <span class="section-kicker">MovieBox</span>
         <h1 class="section-title mt-2">Krijo llogari</h1>
-        <p class="text-secondary">Regjistrohu për të ruajtur koleksionin tënd të filmave.</p>
+        <p class="text-secondary">Krijo një llogari për t'u identifikuar në MovieBox.</p>
 
-        <form asp-action="Register" method="post">
+        <form asp-action="Register" method="post" data-prevent-double-submit>
             <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
             <div class="mb-3">
                 <label asp-for="Email" class="form-label"></label>
@@ -39,4 +39,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/account-submit.js" asp-append-version="true"></script>
 }

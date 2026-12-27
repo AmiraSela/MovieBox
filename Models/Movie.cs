@@ -21,7 +21,7 @@ public class Movie
     [Range(1900, 2026, ErrorMessage = "Viti duhet të jetë nga 1900 deri në 2026.")]
     public int Year { get; set; }
 
-    [Display(Name = "E kam parë")]
+    [Display(Name = "I shikuar")]
     public bool IsWatched { get; set; } = false;
 
     [Display(Name = "Shënime")]

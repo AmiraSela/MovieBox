@@ -12,7 +12,7 @@ resources.
 
 ## Safe Migration Validation
 
-The existing `moviebox.db` predates EF migrations. The first migration,
+An existing pre-Identity `moviebox.db` may predate EF migrations. The first migration,
 `20261220191923_InitialMovieCatalog`, represents the current Movies table; the
 `20261220192053_AddIdentitySchema` migration adds Identity tables. Never run the baseline
 as a table-creation migration against an existing, unstamped `moviebox.db`.
@@ -76,8 +76,9 @@ dotnet test .\tests\MovieBox.Tests\MovieBox.Tests.csproj
 
 Expected results:
 
-- Registration creates a `User` account, rejects invalid/duplicate inputs in Albanian,
-  and never accepts a submitted Admin role.
+- Registration creates a `User` account, supports valid emails containing apostrophes,
+  rejects invalid/duplicate inputs in Albanian, and never accepts a submitted Admin role.
+  A simulated role-assignment exception rolls back the new account.
 - Login, generic invalid-credential feedback, logout, and lockout behavior match the
   documented account flow.
 - Visitors and Users can view the catalog; only Admins can create, edit, or delete.

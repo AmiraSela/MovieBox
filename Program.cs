@@ -1,5 +1,6 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using MovieBox.Data;
 using MovieBox.Models;
@@ -24,6 +25,8 @@ builder.Services.AddDbContext<MovieBoxContext>(options =>
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
         options.User.RequireUniqueEmail = true;
+        // Emri i përdoruesit është emaili, i cili validohet veçmas.
+        options.User.AllowedUserNameCharacters = string.Empty;
         options.Password.RequiredLength = 12;
         options.Password.RequireDigit = false;
         options.Password.RequireLowercase = false;
@@ -39,6 +42,9 @@ builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Account/Login";
     options.AccessDeniedPath = "/Account/AccessDenied";
+    options.Cookie.SecurePolicy = builder.Environment.IsProduction()
+        ? CookieSecurePolicy.Always
+        : CookieSecurePolicy.SameAsRequest;
 });
 
 var app = builder.Build();

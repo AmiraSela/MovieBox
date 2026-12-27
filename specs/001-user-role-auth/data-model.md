@@ -59,9 +59,8 @@ public list/detail behavior.
 
 ## Persistence and Migration Boundary
 
-The existing `MovieBoxContext` currently maps `Movies` and initializes the SQLite
-database using `EnsureCreated()`. The planned context will also expose Identity's user
-and role data while retaining the existing movie mapping. Use a baseline matching the
-current Movies schema, then a separate additive Identity migration. Existing databases
-must be backed up and schema-checked before the baseline is recorded; fresh databases
-apply both migrations normally.
+Before this feature, `MovieBoxContext` used `EnsureCreated()` for the Movies schema.
+The implemented context retains that mapping and exposes Identity's user and role data.
+It uses a Movies baseline and a separate additive Identity migration. Existing pre-Identity
+databases must be backed up and schema-checked before the baseline is recorded; fresh
+databases apply both migrations normally.

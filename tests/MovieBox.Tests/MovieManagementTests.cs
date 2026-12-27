@@ -16,6 +16,7 @@ public class MovieManagementTests
         client.DefaultRequestHeaders.Add(TestAuthenticationHandler.RoleHeader, "Admin");
 
         var createPage = await client.GetStringAsync("/Movies/Create");
+        Assert.Contains("I shikuar", WebUtility.HtmlDecode(createPage));
         var createToken = MovieTestData.GetAntiforgeryToken(createPage);
         var createResponse = await client.PostAsync(
             "/Movies/Create",
@@ -60,6 +61,7 @@ public class MovieManagementTests
         Assert.True(updatedMovie.IsWatched);
 
         var deletePage = await client.GetStringAsync($"/Movies/Delete/{createdMovie.Id}");
+        Assert.Contains("Ky veprim e heq filmin për të gjithë", WebUtility.HtmlDecode(deletePage));
         var deleteToken = MovieTestData.GetAntiforgeryToken(deletePage);
         var deleteResponse = await client.PostAsync(
             $"/Movies/Delete/{createdMovie.Id}",

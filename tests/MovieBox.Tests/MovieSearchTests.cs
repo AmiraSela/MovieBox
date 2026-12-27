@@ -154,7 +154,7 @@ public class MovieSearchTests
         var noResults = await client.GetStringAsync("/?Title=film-qe-nuk-ekziston");
 
         Assert.Contains("Nuk u gjet asnjë film me këto filtra.", noResults);
-        Assert.DoesNotContain("Koleksioni yt është bosh", noResults);
+        Assert.DoesNotContain("Katalogu është bosh", noResults);
 
         using (var scope = factory.Services.CreateScope())
         {
@@ -165,7 +165,7 @@ public class MovieSearchTests
 
         var emptyCollection = await client.GetStringAsync("/");
 
-        Assert.Contains("Koleksioni yt është bosh", emptyCollection);
+        Assert.Contains("Katalogu është bosh", emptyCollection);
         Assert.DoesNotContain("Nuk u gjet asnjë film me këto filtra.", emptyCollection);
     }
 

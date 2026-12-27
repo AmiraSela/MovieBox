@@ -78,7 +78,7 @@ the schema comparison succeeds; then apply a separate migration that adds Identi
 tables. A new database applies the baseline and Identity migrations in order. Verify this
 process on a disposable copy before using the actual database.
 
-**Rationale**: The repository currently calls `EnsureCreated()` and has no migrations.
+**Rationale**: Before implementation, the repository called `EnsureCreated()` and had no migrations.
 EF Core documents that `EnsureCreated()` and migrations do not work well together and
 that moving from one to the other is not seamless. Dropping and recreating is the
 simplest generic transition, but is expressly incompatible with preserving the user's

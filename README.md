@@ -5,6 +5,8 @@
 MovieBox është një aplikacion universitar për organizimin e një koleksioni filmash. Ai
 ofron shfletim publik, llogari me role dhe mjete për administrimin e filmave.
 
+**Aplikacioni në Render:** [moviebox-amira.onrender.com](https://moviebox-amira.onrender.com)
+
 ## Veçoritë
 
 - Regjistrim, hyrje dhe dalje me ASP.NET Core Identity.
@@ -76,6 +78,9 @@ Për udhëzime të hollësishme dhe verifikim të sigurt të migrimeve, shih
 - Filtrat e titullit dhe zhanrit pranojnë përputhje të pjesshme pa dallim të shkronjave
   të mëdha e të vogla. Filtrat e kombinuar zbatohen së bashku.
 - Lista ruan renditjen zbritëse sipas vitit; butoni i pastrimit kthen të gjithë katalogun.
+- Nëse emaili është regjistruar tashmë, hyr me fjalëkalimin e llogarisë ekzistuese;
+  një regjistrim i përsëritur nuk e ndryshon atë. Pas pesë përpjekjesh të pasuksesshme,
+  llogaria bllokohet për pesë minuta.
 
 ## Testet
 
@@ -87,6 +92,34 @@ dotnet test .\tests\MovieBox.Tests\MovieBox.Tests.csproj
 
 Testet mbulojnë autentikimin, autorizimin, migrimet, kërkimin, filtrat, renditjen dhe
 sjelljen e katalogut. Ato përdorin baza të përkohshme dhe jo `moviebox.db` lokale.
+
+Testimi i fundit automatik lokal më 27 dhjetor 2026: **40 të kaluara, 0 të dështuara,
+0 të anashkaluara**. Ky rezultat nuk përfaqëson testim të mjedisit të publikuar.
+
+Për SC-005 të autentikimit janë raportuar 10 pjesëmarrës dhe një kohë përfundimi rreth
+10 sekonda, por nuk janë regjistruar rezultate individuale të mjaftueshme për të
+verifikuar kriterin ([formulari](./specs/001-user-role-auth/usability-test-template.md)).
+Shqyrtimi nga një folës i rrjedhshëm i shqipes i etiketave dhe mesazheve të kërkimit
+mbetet gjithashtu në pritje.
+
+## Render Free me Docker
+
+Krijo një Web Service në Render dhe zgjidh Dockerfile-in në rrënjën e depos. Imazhi
+dëgjon në `0.0.0.0:$PORT`; nëse `PORT` nuk caktohet lokalisht, përdoret porta `10000`.
+Render përfundon TLS-në për lidhjet HTTPS. Përdor URL-në publike HTTPS të Render për
+regjistrim dhe hyrje.
+Cookie-ja e autentikimit e Identity shënohet `Secure` në mjedisin `Production`; në
+mjediset e tjera siguria e saj ndjek skemën e kërkesës për të ruajtur zhvillimin lokal.
+
+SQLite përdor `/tmp/moviebox.db`, një shteg të shkrueshëm brenda kontejnerit. Kjo bazë
+është e përkohshme: hapësira e Render Free nuk garanton ruajtjen e saj pas rinisjes ose
+publikimit të ri. Përdore vetëm për demonstrim ose testim; filmat dhe llogaritë mund të
+humbasin. Për të dhëna të qëndrueshme duhet një shërbim ruajtjeje i përshtatshëm.
+
+Nëse nevojitet llogaria fillestare Admin, vendos `BootstrapAdmin__Email` dhe
+`BootstrapAdmin__Password` si variabla private të mjedisit në Render. Konfiguroji të dyja
+së bashku; mos i vendos në kod, README, imazh Docker ose depo. Mund të mbishkruash
+`ConnectionStrings__MovieBoxConnection`, por përdor vetëm një shteg të shkrueshëm.
 
 ## GitHub Actions dhe Spec Kit
 

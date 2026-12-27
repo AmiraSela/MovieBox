@@ -26,9 +26,10 @@
 
 - [X] All functional requirements have clear acceptance criteria
 - [X] User scenarios cover primary flows
-- [X] Feature meets measurable outcomes defined in Success Criteria
+- [ ] Feature meets measurable outcomes defined in Success Criteria
 - [X] No implementation details leak into specification
 
 ## Notes
 
 - Existing movie ordering and authentication are protected by explicit requirements and acceptance scenarios.
+- Manual review by a fluent Albanian speaker of the rendered search controls and feedback remains pending; automated tests do not establish understandability.

@@ -25,6 +25,8 @@ public class MovieReadAccessTests
 
         var list = await client.GetStringAsync("/");
         Assert.Contains("Interstellar", list);
+        Assert.Contains("Katalogu i përbashkët i filmave", list);
+        Assert.Contains("Lista e filmave", list);
 
         var movieId = GetFirstMovieId(list);
         var details = await client.GetStringAsync($"/Movies/Details/{movieId}");
