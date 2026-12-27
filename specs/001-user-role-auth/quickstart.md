@@ -109,3 +109,10 @@ Expected results:
 
 Remove any one-time bootstrap secret from local configuration after the Admin account is
 created. No Azure deployment or resource is part of this validation.
+
+### User-Reported Usability Result
+
+For SC-005, the user reports that all 10 first-time participants completed registration,
+sign-in, and sign-out without assistance within five minutes. Individual times were not
+recorded. This manual report is not an automated test result; see
+[usability-test-template.md](./usability-test-template.md).

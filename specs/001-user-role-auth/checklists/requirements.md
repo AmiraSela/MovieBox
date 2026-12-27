@@ -26,10 +26,10 @@
 
 - [x] All functional requirements have clear acceptance criteria
 - [x] User scenarios cover primary flows
-- [ ] Feature meets measurable outcomes defined in Success Criteria
+- [x] Feature meets measurable outcomes defined in Success Criteria
 - [x] No implementation details leak into specification
 
 ## Notes
 
-- Automated and specification-quality checks are recorded above. Ten participants and an approximate completion time were reported, but individual outcomes and times are not recorded; SC-005 remains unverified and the measurable-outcomes item remains unchecked.
+- SC-005 is satisfied according to the user's report: 10 of 10 first-time participants completed registration, sign-in, and sign-out without assistance within five minutes. Individual times and participant-level records were not supplied; this is manual, user-reported evidence, not an automated result.
 - The password minimum and public movie-browsing behavior are documented assumptions for review.

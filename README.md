@@ -96,11 +96,14 @@ sjelljen e katalogut. Ato përdorin baza të përkohshme dhe jo `moviebox.db` lo
 Testimi i fundit automatik lokal më 27 dhjetor 2026: **40 të kaluara, 0 të dështuara,
 0 të anashkaluara**. Ky rezultat nuk përfaqëson testim të mjedisit të publikuar.
 
-Për SC-005 të autentikimit janë raportuar 10 pjesëmarrës dhe një kohë përfundimi rreth
-10 sekonda, por nuk janë regjistruar rezultate individuale të mjaftueshme për të
-verifikuar kriterin ([formulari](./specs/001-user-role-auth/usability-test-template.md)).
-Shqyrtimi nga një folës i rrjedhshëm i shqipes i etiketave dhe mesazheve të kërkimit
-mbetet gjithashtu në pritje.
+Sipas raportimit të përdoruesit, për SC-005 të autentikimit të 10 pjesëmarrësit, të
+gjithë përdorues për herë të parë, përfunduan regjistrimin, hyrjen dhe daljen pa ndihmë
+brenda pesë minutave ([formulari](./specs/001-user-role-auth/usability-test-template.md)).
+Kohët individuale nuk janë regjistruar. Për SC-005 të kërkimit, përdoruesi raportoi se
+një folës i rrjedhshëm i shqipes shqyrtoi dhe konfirmoi kuptueshmërinë e etiketave,
+filtrave, veprimeve dhe mesazheve pa rezultate, si edhe shqyrtoi validimin dhe dallimin
+nga katalogu bosh. Këto janë rezultate manuale të raportuara, jo rezultate të testeve
+automatike.
 
 ## Render Free me Docker
 
