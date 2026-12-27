@@ -13,7 +13,9 @@ public class SignInTests
     [Fact]
     public async Task LoginCreatesAnAuthenticatedSessionAndLogoutEndsIt()
     {
-        using var factory = new MovieBoxApplicationFactory(useTestAuthentication: false);
+        using var factory = new MovieBoxApplicationFactory(
+            useTestAuthentication: false,
+            environment: "Development");
         using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
         {
             AllowAutoRedirect = false
@@ -32,6 +34,10 @@ public class SignInTests
             }));
 
         Assert.Equal(HttpStatusCode.Redirect, loginResponse.StatusCode);
+        var authenticationCookie = Assert.Single(
+            loginResponse.Headers.GetValues("Set-Cookie"),
+            cookie => cookie.StartsWith(".AspNetCore.Identity.Application=", StringComparison.Ordinal));
+        Assert.DoesNotContain("; secure", authenticationCookie, StringComparison.OrdinalIgnoreCase);
         var restrictedResponse = await client.GetAsync("/Movies/Create");
         Assert.Equal(HttpStatusCode.Redirect, restrictedResponse.StatusCode);
         Assert.StartsWith("/Account/AccessDenied", restrictedResponse.Headers.Location?.AbsolutePath);
@@ -112,6 +118,40 @@ public class SignInTests
         var signedOutResponse = await client.GetAsync("/Movies/Create");
         Assert.Equal(HttpStatusCode.Redirect, signedOutResponse.StatusCode);
         Assert.StartsWith("/Account/Login", signedOutResponse.Headers.Location?.AbsolutePath);
+    }
+
+    [Fact]
+    public async Task ProductionLoginSetsSecureCookieEvenWhenProxyConnectsOverHttp()
+    {
+        using var factory = new MovieBoxApplicationFactory(
+            useTestAuthentication: false,
+            environment: "Production");
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            AllowAutoRedirect = false,
+            BaseAddress = new Uri("http://localhost")
+        });
+        var (user, password) = await CreateUserAsync(factory, "proxy-signin@example.test");
+        var loginToken = MovieTestData.GetAntiforgeryToken(await client.GetStringAsync("/Account/Login"));
+
+        var loginResponse = await client.PostAsync("/Account/Login", new FormUrlEncodedContent(
+            new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = loginToken,
+                ["Email"] = user.Email!,
+                ["Password"] = password
+            }));
+
+        Assert.Equal(HttpStatusCode.Redirect, loginResponse.StatusCode);
+        var authenticationCookie = Assert.Single(
+            loginResponse.Headers.GetValues("Set-Cookie"),
+            cookie => cookie.StartsWith(".AspNetCore.Identity.Application=", StringComparison.Ordinal));
+        Assert.Contains("; secure", authenticationCookie, StringComparison.OrdinalIgnoreCase);
+
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/");
+        request.Headers.Add("Cookie", authenticationCookie.Split(';')[0]);
+        var home = await client.SendAsync(request);
+        Assert.Contains("Dil nga llogaria", await home.Content.ReadAsStringAsync());
     }
 
     [Fact]

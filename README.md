@@ -76,6 +76,9 @@ Për udhëzime të hollësishme dhe verifikim të sigurt të migrimeve, shih
 - Filtrat e titullit dhe zhanrit pranojnë përputhje të pjesshme pa dallim të shkronjave
   të mëdha e të vogla. Filtrat e kombinuar zbatohen së bashku.
 - Lista ruan renditjen zbritëse sipas vitit; butoni i pastrimit kthen të gjithë katalogun.
+- Nëse emaili është regjistruar tashmë, hyr me fjalëkalimin e llogarisë ekzistuese;
+  një regjistrim i përsëritur nuk e ndryshon atë. Pas pesë përpjekjesh të pasuksesshme,
+  llogaria bllokohet për pesë minuta.
 
 ## Testet
 

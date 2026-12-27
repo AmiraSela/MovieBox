@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 using MovieBox.Models;
 using MovieBox.Models.Account;
 
@@ -48,7 +50,18 @@ public class AccountController : Controller
             Email = email,
             UserName = email
         };
-        var createResult = await _userManager.CreateAsync(user, model.Password);
+        IdentityResult createResult;
+        try
+        {
+            createResult = await _userManager.CreateAsync(user, model.Password);
+        }
+        catch (DbUpdateException exception) when (
+            exception.InnerException is SqliteException { SqliteExtendedErrorCode: 2067 } sqliteException
+            && sqliteException.Message.Contains("AspNetUsers.NormalizedUserName", StringComparison.Ordinal))
+        {
+            ModelState.AddModelError(string.Empty, "Ky email është përdorur tashmë.");
+            return View(model);
+        }
         if (!createResult.Succeeded)
         {
             AddRegistrationErrors(ModelState, createResult);
@@ -135,16 +148,16 @@ public class AccountController : Controller
 
     private static void AddRegistrationErrors(ModelStateDictionary modelState, IdentityResult result)
     {
-        foreach (var error in result.Errors)
+        var messages = result.Errors.Select(error => error.Code switch
         {
-            var message = error.Code switch
-            {
-                "DuplicateEmail" or "DuplicateUserName" => "Ky email është përdorur tashmë.",
-                "InvalidEmail" => "Emaili nuk është i vlefshëm.",
-                "PasswordTooShort" => "Fjalëkalimi duhet të ketë të paktën 12 karaktere.",
-                _ => "Regjistrimi nuk mund të përfundojë. Kontrolloni të dhënat dhe provoni përsëri."
-            };
+            "DuplicateEmail" or "DuplicateUserName" => "Ky email është përdorur tashmë.",
+            "InvalidEmail" => "Emaili nuk është i vlefshëm.",
+            "PasswordTooShort" => "Fjalëkalimi duhet të ketë të paktën 12 karaktere.",
+            _ => "Regjistrimi nuk mund të përfundojë. Kontrolloni të dhënat dhe provoni përsëri."
+        });
 
+        foreach (var message in messages.Distinct())
+        {
             modelState.AddModelError(string.Empty, message);
         }
     }
