@@ -253,6 +253,7 @@ considering the feature ready for users.
   fields; implementing tasks cite each applicable `Entity.field`.
 - No Azure resource or deployment task is included.
 - The checked tasks have been implemented; later convergence fixes preserve their intent.
+- SC-005 manual verification: the user reports 10 of 10 first-time participants completed registration, sign-in, and sign-out without assistance within five minutes; individual times were not recorded. See `usability-test-template.md`.
 
 ## Phase 8: Convergence
 

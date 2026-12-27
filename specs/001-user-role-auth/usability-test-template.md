@@ -8,11 +8,10 @@ individuale të vëzhguara.
 - Është raportuar se 10 pjesëmarrës testuan MovieBox dhe se koha e përfundimit ishte
   afërsisht 10 sekonda. Nuk është përcaktuar nëse kjo kohë është mesatare apo një
   përmbledhje tjetër.
-- Kohët dhe rezultatet individuale nuk janë regjistruar. Nuk është dokumentuar sa
-  pjesëmarrës përfunduan regjistrimin, hyrjen dhe daljen pa ndihmë brenda pesë minutave,
-  ose nëse të gjithë ishin përdorues për herë të parë.
-- **SC-005 mbetet i paverifikuar**: informacioni i raportuar nuk mjafton për të
-  përcaktuar nëse të paktën 9 nga 10 pjesëmarrës e përmbushën kriterin.
+- Përdoruesi konfirmoi se të 10 pjesëmarrësit ishin përdorues për herë të parë dhe të
+  gjithë përfunduan regjistrimin, hyrjen dhe daljen pa ndihmë brenda pesë minutave.
+- Kohët dhe të dhënat individuale nuk janë regjistruar. **SC-005 është përmbushur sipas
+  raportimit të përdoruesit**; ky nuk është rezultat i një testi automatik.
 
 ## Protokolli
 
@@ -28,6 +27,9 @@ individuale të vëzhguara.
 
 ## Rezultatet
 
+Tabela është model; kodet janë etiketa orientuese, jo identitete apo rezultate
+individuale të regjistruara.
+
 | Nr. | Kodi anonim | Regjistrimi (Po/Jo) | Hyrja (Po/Jo) | Dalja (Po/Jo) | Pa ndihmë brenda 5 min (Po/Jo) | Koha (mm:ss) |
 |---:|---|---|---|---|---|---|
 | 1 | P01 |  |  |  |  |  |
@@ -41,6 +43,6 @@ individuale të vëzhguara.
 | 9 | P09 |  |  |  |  |  |
 | 10 | P10 |  |  |  |  |  |
 
-Pjesëmarrës që përmbushën kriterin: ______ / 10
+Pjesëmarrës që përmbushën kriterin: 10 / 10 (sipas raportimit të përdoruesit)
 
-Përfundimi i SC-005: ____________________
+Përfundimi i SC-005: i përmbushur sipas raportimit të përdoruesit.

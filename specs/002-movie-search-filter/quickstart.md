@@ -50,3 +50,8 @@ Do not deploy to Azure as part of this validation.
 On 2026-12-20, `dotnet build .\MovieBox.csproj` succeeded with 0 warnings and 0 errors.
 `dotnet test .\tests\MovieBox.Tests\MovieBox.Tests.csproj` passed all 31 tests, including
 the search scenarios above. No migration or Azure deployment was performed.
+
+For SC-005, the user reports that a fluent Albanian speaker reviewed and confirmed the
+understandability of search labels, filters, actions, and no-results messages, and
+reviewed validation feedback and the distinction between an empty catalog and no matching
+results. This manual report is separate from the automated results above.

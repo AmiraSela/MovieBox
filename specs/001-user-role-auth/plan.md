@@ -30,9 +30,10 @@ databases and a test web host. Authentication-feature coverage is split across
 `IdentityInitializerTests.cs`, `MovieAuthorizationTests.cs`, `MovieEmptyCatalogTests.cs`,
 `MovieManagementTests.cs`, `MovieMigrationTests.cs`, `MovieReadAccessTests.cs`,
 `MovieRoleTamperingTests.cs`, `MovieValidationTests.cs`, `RegistrationTests.cs`, and
-`SignInTests.cs`. Ten participants and an approximate completion time have been reported,
-but SC-005 remains unverified without sufficient individual evidence; record only
-documented results in [usability-test-template.md](./usability-test-template.md).
+`SignInTests.cs`. For SC-005, the user reports that 10 of 10 first-time participants
+completed registration, sign-in, and sign-out without assistance within five minutes.
+Individual times were not recorded; see [usability-test-template.md](./usability-test-template.md).
+This manual report is separate from automated test results.
 
 **Target Platform**: ASP.NET Core 10 MVC web application, preserving the existing local
 SQLite workflow.

@@ -159,3 +159,4 @@ Story 2 and User Story 3 before considering the full feature ready.
 - Every task uses the checkbox, sequential ID, optional parallel marker, story label, and explicit repository file path.
 - `data-model.md` is canonical for the constrained `MovieSearchViewModel.Title`, `MovieSearchViewModel.Genre`, and `MovieSearchViewModel.WatchedStatus` properties; implementing tasks cite each constrained field explicitly.
 - No migration, new dependency, Azure resource, deployment, or authentication change is included.
+- SC-005 manual verification: the user reports that a fluent Albanian speaker reviewed and confirmed search labels, filters, actions, and no-results messages as understandable, and reviewed validation feedback and the empty-catalog/no-results distinction.
