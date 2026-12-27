@@ -5,6 +5,8 @@
 MovieBox është një aplikacion universitar për organizimin e një koleksioni filmash. Ai
 ofron shfletim publik, llogari me role dhe mjete për administrimin e filmave.
 
+**Aplikacioni në Render:** [moviebox-amira.onrender.com](https://moviebox-amira.onrender.com)
+
 ## Veçoritë
 
 - Regjistrim, hyrje dhe dalje me ASP.NET Core Identity.
@@ -90,6 +92,14 @@ dotnet test .\tests\MovieBox.Tests\MovieBox.Tests.csproj
 
 Testet mbulojnë autentikimin, autorizimin, migrimet, kërkimin, filtrat, renditjen dhe
 sjelljen e katalogut. Ato përdorin baza të përkohshme dhe jo `moviebox.db` lokale.
+
+Testimi i fundit automatik lokal më 27 dhjetor 2026: **38 të kaluara, 0 të dështuara,
+0 të anashkaluara**. Ky rezultat nuk përfaqëson testim të mjedisit të publikuar.
+
+Verifikimi manual mbetet në pritje: studimi SC-005 i autentikimit me 10 pjesëmarrës
+([formulari bosh](./specs/001-user-role-auth/usability-test-template.md)) dhe shqyrtimi
+nga një folës i rrjedhshëm i shqipes i etiketave dhe mesazheve të kërkimit. Nuk janë
+regjistruar rezultate për këto verifikime.
 
 ## Render Free me Docker
 

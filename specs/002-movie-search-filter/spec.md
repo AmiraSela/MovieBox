@@ -8,6 +8,12 @@
 
 **Input**: User description: "Implement search by title, genre and watched status filters, reset filters and Albanian messages. Preserve authentication and sorting."
 
+## Clarifications
+
+### Session 2026-12-23
+
+- Q: How should we manually check whether the movie-search labels and feedback are understandable in Albanian, without changing the existing success criterion? → A: A fluent Albanian speaker reviews the rendered filter labels, choices, actions, validation, and distinct empty/no-results messages; no usability result is implied.
+
 ## User Scenarios & Testing
 
 ### User Story 1 - Find Movies by Title or Genre (Priority: P1)

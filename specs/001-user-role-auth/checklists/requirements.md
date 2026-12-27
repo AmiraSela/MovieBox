@@ -26,10 +26,10 @@
 
 - [x] All functional requirements have clear acceptance criteria
 - [x] User scenarios cover primary flows
-- [x] Feature meets measurable outcomes defined in Success Criteria
+- [ ] Feature meets measurable outcomes defined in Success Criteria
 - [x] No implementation details leak into specification
 
 ## Notes
 
-- All checklist criteria were reviewed and pass; no clarification markers remain.
+- Automated and specification-quality checks are recorded above. The SC-005 usability study is pending; leave the measurable-outcomes item unchecked until the study is completed and its actual results are recorded.
 - The password minimum and public movie-browsing behavior are documented assumptions for review.

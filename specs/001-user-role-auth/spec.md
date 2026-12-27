@@ -8,6 +8,12 @@
 
 **Input**: User description: "Add registration, login, and logout with Admin and User roles; restrict movie changes to Admins; preserve movie viewing, data, and existing functionality; use Albanian error messages."
 
+## Clarifications
+
+### Session 2026-12-23
+
+- Q: If two registration attempts use the same email at nearly the same time, what should the losing request show? → A: Show the existing Albanian duplicate-email message: “Ky email është përdorur tashmë.”
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Browse the Movie Catalog (Priority: P1)
@@ -78,7 +84,7 @@ Visitors and regular Users cannot perform Admin-only movie changes, including by
 ### Edge Cases
 
 - A registration uses a malformed email, a missing value, a duplicate email, or a password shorter than the displayed minimum; it is rejected with Albanian feedback and creates no account.
-- Two registration attempts for the same email occur at nearly the same time; at most one account is created.
+- Two registration attempts for the same email occur at nearly the same time; at most one account is created, and the rejected attempt receives the existing Albanian duplicate-email message.
 - A visitor or User submits a direct request to create, edit, or delete a movie; the request is denied and causes no data change.
 - A signed-in session has ended when the user requests an Admin-only action; the user is treated as unauthenticated.
 - A movie detail is requested for an identifier that no longer exists; the user sees an appropriate Albanian not-found message and no unrelated data changes.
